@@ -1,14 +1,25 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+
+const props = defineProps({
+  leftIcon: { type: String, default: 'icon-version' },
+  leftText: { type: String, default: '版本' },
+  placeholder: { type: String, default: '支付好礼' },
+  solid: { type: Boolean, default: false }, // true：纯白背景，不随滚动变化
+})
 
 const scrollProgress = ref(0)
 const gradualChange = 100
+
+// 背景“白”的程度：solid 时恒为 1（纯白），否则跟着滚动进度走
+const bgOpacity = computed(() => (props.solid ? 1 : scrollProgress.value))
 
 const updateProgress = () => {
   scrollProgress.value = Math.min(window.scrollY / gradualChange, 1)
 }
 
 onMounted(() => {
+  if (props.solid) return
   updateProgress() // 刷新页面时可能停在半路，先算一次初始值
   window.addEventListener('scroll', updateProgress, { passive: true })
 })
@@ -19,20 +30,21 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="nav-bar" :style="{ backgroundColor: `rgba(255, 255, 255, ${scrollProgress})` }">
+  <div class="nav-bar" :style="{ backgroundColor: `rgba(255, 255, 255, ${bgOpacity})` }">
     <div class="nav-header">
       <div class="icon-item">
-        <i class="iconfont icon-version"></i>
-        <span>版本</span>
+        <i class="iconfont" :class="props.leftIcon"></i>
+        <span>{{ props.leftText }}</span>
       </div>
 
       <button
         type="button"
         class="search-entry"
-        :style="{ borderColor: `rgba(0, 0, 0, ${0.1 * scrollProgress})` }"
+        :class="{ 'search-entry-gray': solid }"
+        :style="{ borderColor: `rgba(0, 0, 0, ${0.1 * bgOpacity})` }"
       >
         <van-icon name="search" class="search-entry-icon" />
-        <span class="search-entry-placeholder">支付好礼</span>
+        <span class="search-entry-placeholder">{{ props.placeholder }}</span>
       </button>
 
       <div class="icon-item">
@@ -72,6 +84,9 @@ onUnmounted(() => {
     border-radius: 999px;
     cursor: pointer;
     border: 1px solid transparent;
+    &.search-entry-gray {
+      background-color: #f1f1f1;
+    }
 
     .search-entry-icon {
       font-size: 16px;
