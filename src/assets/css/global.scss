@@ -51,6 +51,7 @@ button,
 input,
 textarea {
   font: inherit;
+  cursor: pointer;
   padding: 0;
   border: none;
   outline: none;
@@ -59,10 +60,9 @@ textarea {
 
 /* ========== 设计令牌 + 版心 ========== */
 :root {
-  --page-gutter: 12px; 
+  --page-gutter: 12px;
 }
 .page-core {
   margin-left: var(--page-gutter);
   margin-right: var(--page-gutter);
 }
-
