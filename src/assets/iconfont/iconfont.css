@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 5258910 */
-  src: url('iconfont.woff2?t=1796722964626') format('woff2'),
-       url('iconfont.woff?t=1796722964626') format('woff'),
-       url('iconfont.ttf?t=1796722964626') format('truetype');
+  src: url('iconfont.woff2?t=1796875376400') format('woff2'),
+       url('iconfont.woff?t=1796875376400') format('woff'),
+       url('iconfont.ttf?t=1796875376400') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,10 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-saoyisao:before {
+  content: "\e673";
 }
 
 .icon-life-fill:before {
