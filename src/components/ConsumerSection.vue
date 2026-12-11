@@ -21,7 +21,7 @@ const entries = [
 .consumer-section {
   display: flex;
   align-items: center;
-  margin-top: 24px; // 左右边距交给 page-core
+  margin-top: 24px; 
   padding: 16px 0 24px; 
 }
 
