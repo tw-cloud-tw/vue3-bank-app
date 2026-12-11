@@ -42,7 +42,6 @@ const subProducts = [
   { id: 1, name: '穗穗盈', tag: '存款', desc: '起存门槛低，存期灵活选', link: '去看看' },
   { id: 2, name: '攒金罐', tag: '贵金属', desc: '1克起买，积少成多', link: '去查看' },
 ]
-
 </script>
 
 <template>
@@ -58,13 +57,8 @@ const subProducts = [
       </div>
     </div>
 
-    <!-- 服务宫格：两行五列 -->
-    <div class="service-grid page-core">
-      <div v-for="service in services" :key="service.id" class="service-item">
-        <BaseSvgIcon :name="service.icon" />
-        <span>{{ service.text }}</span>
-      </div>
-    </div>
+    <!-- 服务宫格 -->
+    <BaseIconGrid class="service-grid page-core" :items="services" />
 
     <!-- 轮播图 -->
     <van-swipe class="banner-swipe page-core" :autoplay="3000" indicator-color="#F8F7F7">
@@ -88,7 +82,6 @@ const subProducts = [
 </template>
 
 <style lang="scss" scoped>
-// 页面底部留出 tabbar 高度，内容不被遮挡
 .home-container {
   // tabbar 50px + iPhone 底部安全区 + 一点呼吸空间
   padding-bottom: calc(50px + env(safe-area-inset-bottom) + 10px);
@@ -104,7 +97,7 @@ const subProducts = [
 // 功能卡片
 .func-card {
   position: relative;
-  margin-top: -40px; // 左右边距交给 page-core，这里只管垂直方向
+  margin-top: -40px; 
   padding: 16px 0;
   background: #fff;
   border-radius: 12px;
@@ -119,7 +112,7 @@ const subProducts = [
   align-items: center;
 
   .func-icon {
-    width: 40px; 
+    width: 40px;
     height: 40px;
   }
 
@@ -130,11 +123,8 @@ const subProducts = [
   }
 }
 
-// 服务宫格：两行五列
+// 服务宫格
 .service-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr); // 5 列均分，改列数只动这个数
-  gap: 16px 0; // 行距 16px，列距 0
   margin-top: 12px;
   padding: 16px 0;
   background: #fff;
@@ -191,11 +181,10 @@ const subProducts = [
   }
 
   .copyright {
-  padding: 16px 0 8px;
-  text-align: center;
-  font-size: 11px;
-  color: #c8c9cc;
-}
-
+    padding: 16px 0 8px;
+    text-align: center;
+    font-size: 11px;
+    color: #c8c9cc;
+  }
 }
 </style>

@@ -9,6 +9,21 @@ const greeting = hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好'
 const goLogin = () => {
   router.push({ name: 'login' })
 }
+
+// 财富分类
+const categoryList = [
+  { id: 1, text: '存款', icon: 'cunkuan' },
+  { id: 2, text: '理财', icon: 'touzilicai' },
+  { id: 3, text: '基金', icon: 'jijin' },
+  { id: 4, text: '保险', icon: 'baoxian' },
+  { id: 5, text: '贵金属', icon: 'guijinshu' },
+  { id: 6, text: '外汇', icon: 'waihui' },
+  { id: 7, text: '债券', icon: 'quanzhaiquan' },
+  { id: 8, text: '风险评估', icon: 'ICON10' },
+  { id: 9, text: '个人养老金', icon: 'daijiaoyanglaojin' },
+  { id: 10, text: '全部', icon: 'quanbu' },
+]
+
 </script>
 
 <template>
@@ -20,6 +35,10 @@ const goLogin = () => {
       <p class="greeting-text">{{ greeting }}，点击查看持仓</p>
       <button type="button" class="login-btn" @click="goLogin">登录</button>
     </div>
+
+    <!-- 财富分类宫格 -->
+    <BaseIconGrid class="category-grid page-core" :items="categoryList" />
+
   </div>
 </template>
 
@@ -29,6 +48,7 @@ const goLogin = () => {
   padding-bottom: calc(50px + env(safe-area-inset-bottom) + 10px); 
 }
 
+// 问候卡片
 .greeting-card {
   display: flex;
   align-items: center; 
@@ -60,4 +80,10 @@ const goLogin = () => {
     border-radius: 999px; 
   }
 }
+
+// 财富分类宫格
+.category-grid {
+  margin-top: 24px;
+}
+
 </style>
