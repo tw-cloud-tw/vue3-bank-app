@@ -1,4 +1,7 @@
 <script setup>
+// 页面私有的组件要手动 import，它不在自动注册的范围内
+import ProductCard from './components/ProductCard.vue'
+
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -23,7 +26,6 @@ const categoryList = [
   { id: 9, text: '个人养老金', icon: 'daijiaoyanglaojin' },
   { id: 10, text: '全部', icon: 'quanbu' },
 ]
-
 </script>
 
 <template>
@@ -39,31 +41,28 @@ const categoryList = [
     <!-- 财富分类宫格 -->
     <BaseIconGrid class="category-grid page-core" :items="categoryList" />
 
+    <!-- 产品卡片 -->
+    <ProductCard class="wealth-product page-core" />
   </div>
 </template>
 
 <style lang="scss" scoped>
 .wealth-container {
-  padding-top: 60px; 
-  padding-bottom: calc(50px + env(safe-area-inset-bottom) + 10px); 
+  padding-top: 60px;
+  padding-bottom: calc(50px + env(safe-area-inset-bottom) + 10px);
 }
 
 // 问候卡片
 .greeting-card {
   display: flex;
-  align-items: center; 
-  justify-content: space-between; 
-  gap: 12px; 
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 12px;
-  padding: 48px 24px; 
+  padding: 48px 24px;
   border-radius: 16px;
-  background: radial-gradient(
-    ellipse 40% 120% at 50% 30%,
-    #fdeecd 0%,
-    #fdeecd 20%,
-    #f5ddb7 100%
-  );
-  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.08); 
+  background: radial-gradient(ellipse 40% 120% at 50% 30%, #fdeecd 0%, #fdeecd 20%, #f5ddb7 100%);
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.08);
 
   .greeting-text {
     font-size: 20px;
@@ -77,7 +76,7 @@ const categoryList = [
     font-size: 15px;
     color: #7b3418;
     border: 1px solid #7b3418;
-    border-radius: 999px; 
+    border-radius: 999px;
   }
 }
 
@@ -86,4 +85,7 @@ const categoryList = [
   margin-top: 24px;
 }
 
+.wealth-product {
+  margin-top: 24px; // 只负责和上一个区块的间距，卡片内部在组件里
+}
 </style>
