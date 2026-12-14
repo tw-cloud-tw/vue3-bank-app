@@ -1,13 +1,14 @@
 <script setup>
 const mainProduct = {
-  name: '农银时时付',
+  name: '青禾每时付',
   tag: '理财',
   desc: '现金管理类产品\n信用卡一键还款',
 }
 const subProducts = [
-  { id: 1, name: '农银快e宝2号', tag: '基金', desc: '最高20万元快赎额度', ratePrefix: '最高近7日年化', rate: '1.62' },
-  { id: 2, name: '农银快e宝', tag: '基金', desc: '支持自动还款', ratePrefix: '近7日年化', rate: '0.86' },
+  { id: 1, name: '青禾零钱宝2号', tag: '基金', desc: '最高20万元快赎额度', ratePrefix: '最高近7日年化', rate: '1.62' },
+  { id: 2, name: '青禾零钱宝', tag: '基金', desc: '支持自动还款', ratePrefix: '近7日年化', rate: '0.86' },
 ]
+
 </script>
 
 <template>
