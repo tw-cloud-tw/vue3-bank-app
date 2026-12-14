@@ -3,6 +3,7 @@ defineProps({
   title: { type: String, required: true },
   mainItem: { type: Object, required: true }, // 左大卡的标题/标签/描述
   subItems: { type: Array, default: () => [] }, // 右侧小卡列表
+  subtitle: { type: String, default: '' }, // 标题右侧灰字，可选
 })
 </script>
 
@@ -10,13 +11,16 @@ defineProps({
   <div class="card-section page-core">
     <div class="section-header">
       <span class="title">{{ title }}</span>
-      <van-icon name="arrow" color="#999" />
+      <span class="header-right">
+        <span v-if="subtitle" class="subtitle">{{ subtitle }}</span>
+        <van-icon name="arrow" color="#999" />
+      </span>
     </div>
 
     <div class="section-grid">
       <!-- 左大卡：上半段结构固定，底部留给插槽 -->
-      <div class="card main-card" :class="mainItem.theme ? `theme-${mainItem.theme}` : ''">
-        <div class="card-title">                                                                                     
+      <div class="card main-card">
+        <div class="card-title">
           <span class="name">{{ mainItem.name }}</span>
           <span v-if="mainItem.tag" class="tag">{{ mainItem.tag }}</span>
         </div>
@@ -37,10 +41,17 @@ defineProps({
           <span v-if="item.tag" class="tag">{{ item.tag }}</span>
         </div>
         <p class="desc">{{ item.desc }}</p>
-        <span class="link">
+
+        <!-- 可选利率显示，优先级高于 link -->
+        <p v-if="item.rate" class="rate-line">
+          <span class="rate-prefix">{{ item.ratePrefix }}</span>
+          <span class="rate-value">{{ item.rate }}%</span>
+        </p>
+        <span v-else-if="item.link" class="link">
           {{ item.link }}
           <van-icon name="arrow" size="11" />
         </span>
+
         <!-- 可选配图，比如吉祥物 -->
         <img v-if="item.image" class="sub-img" :src="item.image" alt="" />
         <span v-if="item.ad" class="ad-tag">【广告】</span>
@@ -59,6 +70,16 @@ defineProps({
   justify-content: space-between;
   align-items: center;
   padding: 4px 4px 12px;
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: #999;
+  }
 
   .title {
     font-size: 17px;
@@ -122,6 +143,25 @@ defineProps({
   margin-top: 6px;
   font-size: 12px;
   color: #646566;
+  white-space: pre-line; // 让数据里的 \n 生效
+}
+
+.rate-line {
+  margin-top: auto; // 和 .link 同一招：推到卡片底部
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex-wrap: wrap;
+
+  .rate-prefix {
+    font-size: 11px;
+    color: #999;
+  }
+  .rate-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f0283c;
+  }
 }
 
 .link {

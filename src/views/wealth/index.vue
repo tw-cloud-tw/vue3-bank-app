@@ -1,6 +1,8 @@
 <script setup>
-// 页面私有的组件要手动 import，它不在自动注册的范围内
 import ProductCard from './components/ProductCard.vue'
+import CashZoneSection from './components/CashZoneSection.vue'
+import SteadyGrowthSection from './components/SteadyGrowthSection.vue'
+
 
 import { useRouter } from 'vue-router'
 
@@ -43,6 +45,13 @@ const categoryList = [
 
     <!-- 产品卡片 -->
     <ProductCard class="wealth-product page-core" />
+
+    <!-- 活钱专区 -->
+    <CashZoneSection />
+    
+    <!-- 稳健增长 -->
+    <SteadyGrowthSection />
+
   </div>
 </template>
 
