@@ -36,7 +36,7 @@ const activeIndex = ref(0)
 const current = computed(() => products[activeIndex.value])
 
 const disclaimer =
-  '理财产品过往业绩不预示未来表现，不等于理财产品实际收益，投资须谨慎。理财非存款、产品有风险、投资须谨慎。产品由青禾理财发行与管理，青禾银行作为代销机构不承担产品的投资和兑付责任。'
+  '理财产品过往业绩不预示未来表现，不等于理财产品实际收益，投资须谨慎。理财非存款、产品有风险、投资须谨慎。产品乃是虚构，仅仅用来展示UI效果，非真实产品。'
 const showDisclaimer = ref(false)
 </script>
 
@@ -84,14 +84,8 @@ const showDisclaimer = ref(false)
 
     <p class="ad-tag">【广告】</p>
 
-    <!-- 完整说明弹窗：居中，挂到body避免被卡片overflow裁剪 -->
-    <van-popup v-model:show="showDisclaimer" teleport="body" class="disclaimer-popup">
-      <div class="popup-content">
-        <h3 class="popup-title">温馨提示</h3>
-        <p class="popup-text">{{ disclaimer }}</p>
-      </div>
-      <button type="button" class="popup-confirm" @click="showDisclaimer = false">关闭</button>
-    </van-popup>
+    <!-- 说明弹窗 -->
+    <DisclaimerPopup v-model:show="showDisclaimer" :text="disclaimer" />
   </div>
 </template>
 
@@ -100,11 +94,10 @@ const showDisclaimer = ref(false)
   padding: 16px 16px 8px;
   border-radius: 16px;
   background-color: #fff;
-  background-image: radial-gradient(
-    circle 120px at 100% 0%,
-    rgba(255, 149, 0, 0.12),
-    transparent 70%
-  );
+  background:
+    radial-gradient(circle 120px at 0% 0%, rgba(255, 149, 0, 0.16), transparent 70%),
+    radial-gradient(circle 120px at 100% 0%, rgba(255, 149, 0, 0.16), transparent 70%),
+    linear-gradient(180deg, #fdf1dc 0%, #fffdf9 45%, #fff 75%);
   box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.08);
 }
 
@@ -257,41 +250,4 @@ const showDisclaimer = ref(false)
   text-align: right;
 }
 
-// ---------- 说明弹窗 ----------
-.disclaimer-popup {
-  width: calc(100vw - 2 * var(--page-gutter));
-  overflow: hidden;
-  border-radius: 16px;
-}
-
-.popup-content {
-  max-height: 60vh;
-  overflow-y: auto;
-  padding: 26px 16px 24px;
-}
-
-.popup-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #323233;
-  text-align: center;
-}
-
-.popup-text {
-  margin-top: 24px;
-  font-size: 14px;
-  line-height: 22px;
-  color: #646566;
-  text-align: justify;
-}
-
-.popup-confirm {
-  display: block;
-  width: 100%;
-  height: 46px;
-  font-size: 16px;
-  font-weight: 700;
-  color: #ff9500;
-  border-top: 1px solid #ebedf0;
-}
 </style>
