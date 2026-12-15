@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 5258910 */
-  src: url('iconfont.woff2?t=1796956846678') format('woff2'),
-       url('iconfont.woff?t=1796956846678') format('woff'),
-       url('iconfont.ttf?t=1796956846678') format('truetype');
+  src: url('iconfont.woff2?t=1797314049440') format('woff2'),
+       url('iconfont.woff?t=1797314049440') format('woff'),
+       url('iconfont.ttf?t=1797314049440') format('truetype');
 }
 
 .iconfont {
@@ -13,11 +13,15 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-positioning:before {
+  content: "\e600";
+}
+
 .icon-quanbu:before {
   content: "\e649";
 }
 
-.icon-ICON10:before {
+.icon-fengxianpingu:before {
   content: "\e73b";
 }
 
