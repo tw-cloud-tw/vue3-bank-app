@@ -5,8 +5,6 @@ import SteadyGrowthSection from './components/SteadyGrowthSection.vue'
 import YieldAdvanceSection from './components/YieldAdvanceSection.vue'
 import HotDepositSection from './components/HotDepositSection.vue'
 
-
-
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -61,6 +59,14 @@ const categoryList = [
     <!-- 热门存款 -->
     <HotDepositSection />
 
+    <!-- 回到顶部：滚动超过 300px 才出现 -->
+    <van-back-top
+      :offset="300"
+      :bottom="80"
+      :style="{ '--van-back-top-background': 'rgba(0, 0, 0, 0.45)' }"
+    >
+      <van-icon name="back-top" size="24" />
+    </van-back-top>
   </div>
 </template>
 
@@ -104,6 +110,6 @@ const categoryList = [
 }
 
 .wealth-product {
-  margin-top: 24px; // 只负责和上一个区块的间距，卡片内部在组件里
+  margin-top: 24px;
 }
 </style>
