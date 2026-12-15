@@ -2,6 +2,9 @@
 import ProductCard from './components/ProductCard.vue'
 import CashZoneSection from './components/CashZoneSection.vue'
 import SteadyGrowthSection from './components/SteadyGrowthSection.vue'
+import YieldAdvanceSection from './components/YieldAdvanceSection.vue'
+import HotDepositSection from './components/HotDepositSection.vue'
+
 
 
 import { useRouter } from 'vue-router'
@@ -48,9 +51,15 @@ const categoryList = [
 
     <!-- 活钱专区 -->
     <CashZoneSection />
-    
+
     <!-- 稳健增长 -->
     <SteadyGrowthSection />
+
+    <!-- 收益进阶 -->
+    <YieldAdvanceSection />
+
+    <!-- 热门存款 -->
+    <HotDepositSection />
 
   </div>
 </template>
