@@ -1,4 +1,7 @@
 <script setup>
+import ActivitySection from './components/ActivitySection.vue'
+import QuoteBar from './components/QuoteBar.vue'
+import ConsumerSection from './components/ConsumerSection.vue'
 import accountIcon from '@/assets/images/home-images/func-card/account.webp'
 import transferIcon from '@/assets/images/home-images/func-card/transfer-accounts.webp'
 import detailIcon from '@/assets/images/home-images/func-card/revenue-expenditure.webp'
@@ -97,7 +100,7 @@ const subProducts = [
 // 功能卡片
 .func-card {
   position: relative;
-  margin-top: -40px; 
+  margin-top: -40px;
   padding: 16px 0;
   background: #fff;
   border-radius: 12px;
