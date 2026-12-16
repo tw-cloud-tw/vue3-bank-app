@@ -1,20 +1,68 @@
-<template>
-    <div class="life-container">
-       <NavBar overlay left-icon="icon-positioning" left-text="中国" placeholder="本地优惠" left-inline />
+<script setup>
+import banner1 from '@/assets/images/life-images/banner/banner-1.webp'
+import banner2 from '@/assets/images/life-images/banner/banner-2.webp'
+import banner3 from '@/assets/images/life-images/banner/banner-3.webp'
+import banner4 from '@/assets/images/life-images/banner/banner-4.webp'
 
-        <div class="bg-image"></div>
-    </div>
+const banners = [
+  { id: 1, url: banner1 },
+  { id: 2, url: banner2 },
+  { id: 3, url: banner3 },
+  { id: 4, url: banner4 },
+]
+
+const lifeServices = [
+  { id: 1, text: '饭票', icon: 'meal-ticket' },
+  { id: 2, text: '校园卡充值', icon: 'xiaoyuanqiachongzhi' },
+  { id: 3, text: '电影票', icon: 'movie-ticket' },
+  { id: 4, text: '出行', icon: 'travel' },
+  { id: 5, text: '积分', icon: 'jifen' },
+  { id: 6, text: '便民服务', icon: 'Convenience-Services' },
+  { id: 7, text: '医保卡', icon: 'yibaoka' },
+  { id: 8, text: '生活缴费', icon: 'shenghuojiaofei' },
+  { id: 9, text: '手机充值', icon: 'shoujichongzhi' },
+  { id: 10, text: '更多', icon: 'quanbu' },
+]
+
+</script>
+
+<template>
+  <div class="life-container">
+    <NavBar left-icon="icon-positioning" left-text="长沙市" left-inline />
+
+    <van-swipe class="banner-swipe page-core" :autoplay="3000" indicator-color="#F8F7F7">
+      <van-swipe-item v-for="banner in banners" :key="banner.id">
+        <img :src="banner.url" class="banner-img" alt="生活优惠横幅" />
+      </van-swipe-item>
+    </van-swipe>
+
+        <BaseIconGrid class="life-grid page-core" :items="lifeServices" />
+
+  </div>
 </template>
 
 <style lang="scss" scoped>
 .life-container {
+  padding-top: 60px; 
   padding-bottom: calc(50px + env(safe-area-inset-bottom) + 10px);
-  height:1000px
+  height: 1000px; // 临时撑高测试滚动，填真实内容时删掉
 }
 
-.bg-image {
-  height: 200px;
-  background: url('@/assets/images/life-images/life-bg.webp') no-repeat;
-  background-size: cover;
+// 轮播图
+.banner-swipe {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  overflow: hidden; 
 }
+
+.banner-img {
+  width: 100%;
+  height: auto; // 按图片原始比例自适应，完整显示不裁剪
+}
+
+.life-grid {
+  margin-top: 20px;
+}
+
 </style>
