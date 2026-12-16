@@ -9,13 +9,7 @@ defineProps({
 
 <template>
   <div class="card-section page-core">
-    <div class="section-header">
-      <span class="title">{{ title }}</span>
-      <span class="header-right">
-        <span v-if="subtitle" class="subtitle">{{ subtitle }}</span>
-        <van-icon name="arrow" color="#999" />
-      </span>
-    </div>
+    <BaseSectionHeader :title="title" :right-text="subtitle" />
 
     <div class="section-grid">
       <!-- 左大卡：上半段结构固定，底部留给插槽 -->
@@ -62,30 +56,7 @@ defineProps({
 
 <style lang="scss" scoped>
 .card-section {
-  margin-top: 24px; // 左右边距交给 page-core
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 4px 12px;
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .subtitle {
-    font-size: 12px;
-    color: #999;
-  }
-
-  .title {
-    font-size: 17px;
-    font-weight: 700;
-    color: #323233;
-  }
+  margin-top: 24px; 
 }
 
 .section-grid {

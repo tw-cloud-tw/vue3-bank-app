@@ -8,13 +8,7 @@ defineProps({
 
 <template>
   <section class="car-life page-core">
-    <header class="section-header">
-      <span class="title">{{ title }}</span>
-      <span class="header-right">
-        <span class="more">更多</span>
-        <van-icon name="arrow" color="#999" />
-      </span>
-    </header>
+    <BaseSectionHeader :title="title" right-text="更多" />
 
     <div class="car-body">
       <van-swipe class="car-poster" :autoplay="4000" indicator-color="#ffffff">
@@ -43,28 +37,6 @@ defineProps({
   border-radius: 12px;
   background: radial-gradient(circle at right top, #ffe3d0 0%, #fff 55%);
   box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.08);
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 4px 12px;
-
-  .title {
-    font-size: 17px;
-    font-weight: 700;
-    color: #323233;
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .more {
-    font-size: 12px;
-    color: #999;
-  }
 }
 
 .car-body {

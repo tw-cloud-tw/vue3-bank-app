@@ -7,13 +7,7 @@ defineProps({
 
 <template>
   <section class="utility page-core">
-    <header class="section-header">
-      <span class="title">{{ title }}</span>
-      <span class="header-right">
-        <span class="more">更多</span>
-        <van-icon name="arrow" color="#999" />
-      </span>
-    </header>
+    <BaseSectionHeader :title="title" right-text="更多" />
 
     <ul class="utility-list">
       <li v-for="item in items" :key="item.id" class="utility-item">
@@ -34,28 +28,6 @@ defineProps({
   border-radius: 12px;
   background: #fff;
   box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.08);
-}
-
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 4px 12px;
-
-  .title {
-    font-size: 17px;
-    font-weight: 700;
-    color: #323233;
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .more {
-    font-size: 12px;
-    color: #999;
-  }
 }
 
 .utility-list {
