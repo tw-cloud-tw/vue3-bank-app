@@ -1,5 +1,6 @@
 <script setup>
 import CarLifeSection from './components/CarLifeSection.vue'
+import UtilityPaymentSection from './components/UtilityPaymentSection.vue'
 import banner1 from '@/assets/images/life-images/banner/banner-1.webp'
 import banner2 from '@/assets/images/life-images/banner/banner-2.webp'
 import banner3 from '@/assets/images/life-images/banner/banner-3.webp'
@@ -10,20 +11,11 @@ import carPoster3 from '@/assets/images/life-images/car/car-3.webp'
 
 import iconFenqi from '@/assets/images/life-images/car/icon-fenqi.png'
 import iconXuanche from '@/assets/images/life-images/car/icon-xuanche.png'
-import iconYouhui from '@/assets/images/life-images/car/icon-youhui.png'   
+import iconYouhui from '@/assets/images/life-images/car/icon-youhui.png'
 
-
-const carPosters = [
-  { id: 1, url: carPoster1 },
-  { id: 2, url: carPoster2 },
-  { id: 3, url: carPoster3 },
-]
-
-const carServices = [
-  { id: 1, icon: iconFenqi, name: '购车分期', desc: '至高150万' },
-  { id: 2, icon: iconXuanche, name: '选新车', desc: '汇聚热门品牌' },
-  { id: 3, icon: iconYouhui, name: '购车优惠', desc: '最高2000元' },
-]
+import iconDianfei from '@/assets/images/life-images/utility/icon-dianfei.png'
+import iconShuifei from '@/assets/images/life-images/utility/icon-shuifei.png'
+import iconRanqifei from '@/assets/images/life-images/utility/icon-ranqifei.png'
 
 const banners = [
   { id: 1, url: banner1 },
@@ -44,6 +36,24 @@ const lifeServices = [
   { id: 9, text: '手机充值', icon: 'shoujichongzhi' },
   { id: 10, text: '更多', icon: 'quanbu' },
 ]
+
+const carPosters = [
+  { id: 1, url: carPoster1 },
+  { id: 2, url: carPoster2 },
+  { id: 3, url: carPoster3 },
+]
+
+const carServices = [
+  { id: 1, icon: iconFenqi, name: '购车分期', desc: '至高150万' },
+  { id: 2, icon: iconXuanche, name: '选新车', desc: '汇聚热门品牌' },
+  { id: 3, icon: iconYouhui, name: '购车优惠', desc: '最高2000元' },
+]
+
+const utilityItems = [
+  { id: 1, icon: iconDianfei, name: '电费', action: '去添加' },
+  { id: 2, icon: iconShuifei, name: '水费', action: '去添加' },
+  { id: 3, icon: iconRanqifei, name: '燃气费', action: '去添加' },
+]
 </script>
 
 <template>
@@ -58,6 +68,7 @@ const lifeServices = [
 
     <BaseIconGrid class="life-grid page-core" :items="lifeServices" />
     <CarLifeSection :posters="carPosters" :services="carServices" />
+    <UtilityPaymentSection :items="utilityItems" />
   </div>
 </template>
 
@@ -65,7 +76,6 @@ const lifeServices = [
 .life-container {
   padding-top: 60px;
   padding-bottom: calc(50px + env(safe-area-inset-bottom) + 10px);
-  height: 1000px; // 临时撑高测试滚动，填真实内容时删掉
 }
 
 // 轮播图
