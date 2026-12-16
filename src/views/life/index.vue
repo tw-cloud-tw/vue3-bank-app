@@ -1,8 +1,29 @@
 <script setup>
+import CarLifeSection from './components/CarLifeSection.vue'
 import banner1 from '@/assets/images/life-images/banner/banner-1.webp'
 import banner2 from '@/assets/images/life-images/banner/banner-2.webp'
 import banner3 from '@/assets/images/life-images/banner/banner-3.webp'
 import banner4 from '@/assets/images/life-images/banner/banner-4.webp'
+import carPoster1 from '@/assets/images/life-images/car/car-1.webp'
+import carPoster2 from '@/assets/images/life-images/car/car-2.webp'
+import carPoster3 from '@/assets/images/life-images/car/car-3.webp'
+
+import iconFenqi from '@/assets/images/life-images/car/icon-fenqi.png'
+import iconXuanche from '@/assets/images/life-images/car/icon-xuanche.png'
+import iconYouhui from '@/assets/images/life-images/car/icon-youhui.png'   
+
+
+const carPosters = [
+  { id: 1, url: carPoster1 },
+  { id: 2, url: carPoster2 },
+  { id: 3, url: carPoster3 },
+]
+
+const carServices = [
+  { id: 1, icon: iconFenqi, name: '购车分期', desc: '至高150万' },
+  { id: 2, icon: iconXuanche, name: '选新车', desc: '汇聚热门品牌' },
+  { id: 3, icon: iconYouhui, name: '购车优惠', desc: '最高2000元' },
+]
 
 const banners = [
   { id: 1, url: banner1 },
@@ -23,7 +44,6 @@ const lifeServices = [
   { id: 9, text: '手机充值', icon: 'shoujichongzhi' },
   { id: 10, text: '更多', icon: 'quanbu' },
 ]
-
 </script>
 
 <template>
@@ -36,14 +56,14 @@ const lifeServices = [
       </van-swipe-item>
     </van-swipe>
 
-        <BaseIconGrid class="life-grid page-core" :items="lifeServices" />
-
+    <BaseIconGrid class="life-grid page-core" :items="lifeServices" />
+    <CarLifeSection :posters="carPosters" :services="carServices" />
   </div>
 </template>
 
 <style lang="scss" scoped>
 .life-container {
-  padding-top: 60px; 
+  padding-top: 60px;
   padding-bottom: calc(50px + env(safe-area-inset-bottom) + 10px);
   height: 1000px; // 临时撑高测试滚动，填真实内容时删掉
 }
@@ -53,7 +73,7 @@ const lifeServices = [
   margin-top: 12px;
   margin-bottom: 12px;
   border-radius: 12px;
-  overflow: hidden; 
+  overflow: hidden;
 }
 
 .banner-img {
@@ -64,5 +84,4 @@ const lifeServices = [
 .life-grid {
   margin-top: 20px;
 }
-
 </style>
