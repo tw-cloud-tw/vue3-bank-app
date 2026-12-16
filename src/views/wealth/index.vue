@@ -25,7 +25,7 @@ const categoryList = [
   { id: 5, text: '贵金属', icon: 'guijinshu' },
   { id: 6, text: '外汇', icon: 'waihui' },
   { id: 7, text: '债券', icon: 'quanzhaiquan' },
-  { id: 8, text: '风险评估', icon: 'ICON10' },
+  { id: 8, text: '风险评估', icon: 'fengxianpingu' },
   { id: 9, text: '个人养老金', icon: 'daijiaoyanglaojin' },
   { id: 10, text: '全部', icon: 'quanbu' },
 ]
