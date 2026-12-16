@@ -1,6 +1,8 @@
 <script setup>
 import CarLifeSection from './components/CarLifeSection.vue'
 import UtilityPaymentSection from './components/UtilityPaymentSection.vue'
+import ConvenienceSection from './components/ConvenienceSection.vue'
+
 import banner1 from '@/assets/images/life-images/banner/banner-1.webp'
 import banner2 from '@/assets/images/life-images/banner/banner-2.webp'
 import banner3 from '@/assets/images/life-images/banner/banner-3.webp'
@@ -16,6 +18,11 @@ import iconYouhui from '@/assets/images/life-images/car/icon-youhui.png'
 import iconDianfei from '@/assets/images/life-images/utility/icon-dianfei.png'
 import iconShuifei from '@/assets/images/life-images/utility/icon-shuifei.png'
 import iconRanqifei from '@/assets/images/life-images/utility/icon-ranqifei.png'
+
+import imgShebao from '@/assets/images/life-images/convenience/shebao.png'
+import imgYibao from '@/assets/images/life-images/convenience/yibao.png'
+import imgGjj from '@/assets/images/life-images/convenience/gongjijin.png'
+import imgXinyong from '@/assets/images/life-images/convenience/xinyong.png'
 
 const banners = [
   { id: 1, url: banner1 },
@@ -54,6 +61,13 @@ const utilityItems = [
   { id: 2, icon: iconShuifei, name: '水费', action: '去添加' },
   { id: 3, icon: iconRanqifei, name: '燃气费', action: '去添加' },
 ]
+
+const convenienceItems = [
+  { id: 1, name: '社保', desc: '信息查询 | 社保缴纳', action: '去查询', image: imgShebao },
+  { id: 2, name: '医保', desc: '余额查询 | 医保支付', action: '刷医保', image: imgYibao },
+  { id: 3, name: '住房公积金', desc: '信息查询 | 业务办理', action: '查余额', image: imgGjj },
+  { id: 4, name: '个人信用报告', desc: '线上查阅 | 下载保存', action: '去查询', image: imgXinyong },
+]
 </script>
 
 <template>
@@ -69,6 +83,7 @@ const utilityItems = [
     <BaseIconGrid class="life-grid page-core" :items="lifeServices" />
     <CarLifeSection :posters="carPosters" :services="carServices" />
     <UtilityPaymentSection :items="utilityItems" />
+    <ConvenienceSection :items="convenienceItems" />
   </div>
 </template>
 
