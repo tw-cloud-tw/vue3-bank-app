@@ -21,12 +21,6 @@ const router = createRouter({
         { path: 'user', name: 'user', component: () => import('@/views/user/index.vue') },
       ],
     },
-
-    {
-      path: '/personInformation',
-      name: 'personInformation',
-      component: () => import('@/views/personInformation/index.vue'),
-    },
   ],
 
   scrollBehavior: (to, from, savedPosition) => savedPosition || { top: 0 },
