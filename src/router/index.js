@@ -17,7 +17,7 @@ const router = createRouter({
         { path: '', name: 'home', component: () => import('@/views/home/index.vue')},
         { path: 'wealth', name: 'wealth', component: () => import('@/views/wealth/index.vue')},
         { path: 'life', name: 'life', component: () => import('@/views/life/index.vue') },
-        { path: 'news', name: 'news', component: () => import('@/views/news/index.vue') },
+        { path: 'credit', name: 'credit', component: () => import('@/views/credit/index.vue') },
         { path: 'user', name: 'user', component: () => import('@/views/user/index.vue') },
       ],
     },

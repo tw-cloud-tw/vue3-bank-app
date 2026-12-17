@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 5258910 */
-  src: url('iconfont.woff2?t=1797314049440') format('woff2'),
-       url('iconfont.woff?t=1797314049440') format('woff'),
-       url('iconfont.ttf?t=1797314049440') format('truetype');
+  src: url('iconfont.woff2?t=1797415912961') format('woff2'),
+       url('iconfont.woff?t=1797415912961') format('woff'),
+       url('iconfont.ttf?t=1797415912961') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,46 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-wangdian:before {
+  content: "\e641";
+}
+
+.icon-xinyongka:before {
+  content: "\e720";
+}
+
+.icon-xinyongka-fill:before {
+  content: "\1023e";
+}
+
+.icon-meal-ticket:before {
+  content: "\e606";
+}
+
+.icon-xiaoyuanqiachongzhi:before {
+  content: "\e75a";
+}
+
+.icon-movie-ticket:before {
+  content: "\e65d";
+}
+
+.icon-travel:before {
+  content: "\e614";
+}
+
+.icon-jifen:before {
+  content: "\e80f";
+}
+
+.icon-Convenience-Services:before {
+  content: "\f6f8";
+}
+
+.icon-yibaoka:before {
+  content: "\100e7";
 }
 
 .icon-positioning:before {
@@ -53,16 +93,8 @@
   content: "\e630";
 }
 
-.icon-zixun-fill:before {
-  content: "\e60f";
-}
-
 .icon-my-fill:before {
   content: "\e609";
-}
-
-.icon-zixun:before {
-  content: "\e655";
 }
 
 .icon-caifu-fill:before {

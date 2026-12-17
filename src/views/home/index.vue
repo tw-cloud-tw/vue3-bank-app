@@ -20,7 +20,7 @@ const funcs = [
 
 // 服务宫格：icon 是 iconfont 的 symbol 名，交给 BaseSvgIcon 组件渲染
 const services = [
-  { id: 1, text: '信用卡', icon: 'xinyongqia' },
+  { id: 1, text: '网点', icon: 'wangdian' },
   { id: 2, text: '存款', icon: 'cunkuan' },
   { id: 3, text: '生活缴费', icon: 'shenghuojiaofei' },
   { id: 4, text: '手机充值', icon: 'shoujichongzhi' },

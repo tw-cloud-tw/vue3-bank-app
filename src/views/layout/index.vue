@@ -42,11 +42,11 @@ function onChange(tab) {
       </template>
       生活
     </van-tabbar-item>
-    <van-tabbar-item name="news">
+    <van-tabbar-item name="credit">
       <template #icon="{ active }">
-        <i class="iconfont tabbar-icon" :class="active ? 'icon-zixun-fill' : 'icon-zixun'" />
+        <BaseSvgIcon :name="active ? 'xinyongka-fill' : 'xinyongka'" :size="22" />
       </template>
-      资讯
+      信用卡
     </van-tabbar-item>
     <van-tabbar-item name="user">
       <template #icon="{ active }">

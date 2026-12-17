@@ -18,6 +18,9 @@ const subActivities = [
 <style lang="scss" scoped>
 .activity-img {
   width: 100%;
-  margin-top: auto; // 和金额块同一招：推到左卡底部
+  margin-top: auto; // 推到左卡底部
 }
 </style>
+
+626262
+ff9500
